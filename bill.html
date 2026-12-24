@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Old Mobile Billing</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#111;
+ margin:0;
+ padding:15px;
+}
+
+.container{max-width:850px;margin:auto}
+
+.bill{
+ background:white;
+ padding:22px;
+ border:1px solid #ddd;
+}
+
+header{
+ text-align:center;
+ border:2px solid #111;
+ padding:10px;
+ margin-bottom:12px;
+}
+
+header h1{font-size:25px;margin:0 0 4px}
+header p{font-size:11px;margin:3px}
+
+.section-title{
+ font-size:14px;
+ font-weight:bold;
+ margin:10px 0 6px;
+}
+
+.details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px 15px;
+}
+
+label{
+ display:block;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:3px;
+}
+
+input,select{
+ width:100%;
+ padding:8px;
+ border:1px solid #aaa;
+ border-radius:4px;
+ font-size:13px;
+ color:#111;
+ background:white;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:8px 0;
+ table-layout:fixed;
+}
+
+th,td{
+ border:1px solid #222;
+ padding:6px 2px;
+ text-align:center;
+ font-size:10px;
+ overflow:hidden;
+ overflow-wrap:anywhere;
+}
+
+th{background:#eee}
+
+th:nth-child(1),td:nth-child(1){width:23%}
+th:nth-child(2),td:nth-child(2){width:18%}
+th:nth-child(3),td:nth-child(3){width:32%}
+th:nth-child(4),td:nth-child(4){width:27%}
+
+td input{
+ border:0;
+ padding:3px 1px;
+ text-align:center;
+ font-size:10px;
+ width:100%;
+ min-width:0;
+}
+
+button{
+ padding:10px 14px;
+ border:0;
+ border-radius:6px;
+ margin:4px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.add{background:#1a365d;color:white}
+.print{background:#276749;color:white}
+.save{background:#22543d;color:white}
+.reset{background:#e2e8f0;color:#111}
+.load{background:#2b6cb0;color:white}
+.delete{background:#c53030;color:white}
+
+.total-box{
+ border:1px solid #111;
+ padding:9px;
+ margin-top:8px;
+}
+
+.total-box p{
+ display:flex;
+ justify-content:space-between;
+ margin:5px 0;
+ font-size:12px;
+}
+
+.grand{
+ font-size:17px!important;
+ font-weight:bold;
+ border-top:1px solid #111;
+ padding-top:7px;
+}
+
+/* Payment in one line */
+.payment{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:5px;
+ margin-top:5px;
+}
+
+.payment label{font-size:9px}
+
+.payment input,
+.payment select{
+ min-width:0;
+ width:100%;
+ padding:6px 3px;
+ font-size:10px;
+}
+
+.footer{
+ border-top:1px solid #111;
+ margin-top:10px;
+ padding-top:7px;
+ font-size:10px;
+ line-height:1.5;
+}
+
+.signature{
+ text-align:right;
+ font-weight:bold;
+ margin-top:14px;
+ font-size:11px;
+}
+
+.actions{text-align:center;margin-top:15px}
+
+.saved-area{
+ background:white;
+ border:1px solid #ddd;
+ border-radius:10px;
+ padding:15px;
+ margin-top:15px;
+}
+
+.saved-area h3{margin-bottom:10px}
+
+#saveMessage{
+ color:#276749;
+ font-size:12px;
+ margin-top:7px;
+ font-weight:bold;
+}
+
+@media(max-width:600px){
+ .details{grid-template-columns:1fr}
+}
+
+@media print{
+
+ @page{
+  size:A5 portrait;
+  margin:5mm;
+ }
+
+ html,body{
+  margin:0!important;
+  padding:0!important;
+  background:white!important;
+  color:black!important;
+ }
+
+ .container{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+ }
+
+ .bill{
+  width:100%!important;
+  padding:0!important;
+  border:0!important;
+ }
+
+ .no-print{display:none!important}
+
+ header{
+  border:1.5px solid black;
+  padding:5px;
+  margin-bottom:7px;
+ }
+
+ header h1{font-size:19px}
+ header p{font-size:8px;margin:2px}
+
+ .section-title{
+  font-size:10px;
+  margin:5px 0 3px;
+ }
+
+ .details{gap:3px 10px}
+
+ label{
+  font-size:8px;
+  margin-bottom:1px;
+ }
+
+ input,select{
+  border:0!important;
+  border-bottom:1px solid #aaa!important;
+  border-radius:0!important;
+  padding:2px 1px!important;
+  font-size:9px!important;
+  height:19px;
+  background:white!important;
+  color:black!important;
+ }
+
+ input::placeholder{color:transparent!important}
+
+ table{
+  width:100%!important;
+  table-layout:fixed!important;
+  margin:5px 0;
+  break-inside:avoid;
+  page-break-inside:avoid;
+ }
+
+ th:nth-child(1),td:nth-child(1){width:23%!important}
+ th:nth-child(2),td:nth-child(2){width:18%!important}
+ th:nth-child(3),td:nth-child(3){width:32%!important}
+ th:nth-child(4),td:nth-child(4){width:27%!important}
+
+ th,td{
+  border:1px solid black!important;
+  padding:4px 2px!important;
+  font-size:8px!important;
+ }
+
+ td input{
+  width:100%!important;
+  min-width:0!important;
+  height:17px;
+  padding:1px!important;
+  font-size:8px!important;
+ }
+
+ .total-box{
+  padding:5px;
+  margin-top:5px;
+  border:1px solid black;
+  break-inside:avoid;
+ }
+
+ .total-box p{
+  font-size:9px;
+  margin:3px 0;
+ }
+
+ .grand{font-size:13px!important}
+
+ .payment{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;
+  margin-top:4px!important;
+  break-inside:avoid;
+ }
+
+ .payment label{font-size:7px!important}
+
+ .payment input,
+ .payment select{
+  font-size:8px!important;
+  height:19px!important;
+  padding:2px!important;
+ }
+
+ .footer{
+  font-size:8px;
+  line-height:1.35;
+  margin-top:8px;
+  padding-top:5px;
+  break-inside:avoid;
+ }
+
+ .signature{
+  font-size:9px;
+  margin-top:12px;
+  break-inside:avoid;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="bill">
+
+<header>
+<h1>GANESH OLD MOBILE</h1>
+<p>Mob.: 9892469740</p>
+<p><b>ALL TYPES OF SECOND HAND MOBILE AVAILABLE</b></p>
+</header>
+
+<div class="section-title">Bill Details</div>
+
+<div class="details">
+
+<div>
+<label>Bill No.</label>
+<input id="billNo" type="text" placeholder="Write Bill Number">
+</div>
+
+<div>
+<label>Date</label>
+<input id="date" type="date">
+</div>
+
+<div style="grid-column:1/-1">
+<label>M/s.</label>
+<input id="customer" placeholder="Customer Name">
+</div>
+
+</div>
+
+<div class="section-title">Mobile Details</div>
+
+<table>
+<thead>
+<tr>
+<th>Barcode No.</th>
+<th>Model</th>
+<th>IMEI</th>
+<th>Amount (₹)</th>
+</tr>
+</thead>
+<tbody id="items"></tbody>
+</table>
+
+<div class="no-print">
+<button class="add" onclick="addItem()">+ Add Mobile</button>
+</div>
+
+<div class="total-box">
+<p>
+<span>Subtotal:</span>
+<b id="subtotal">₹0.00</b>
+</p>
+
+<p class="grand">
+<span>TOTAL:</span>
+<span id="grand">₹0.00</span>
+</p>
+</div>
+
+<div class="section-title">Payment Details</div>
+
+<div class="payment">
+
+<div>
+<label>Method</label>
+<select id="method">
+<option>Cash</option>
+<option>UPI</option>
+<option>Bank Transfer</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Paid (₹)</label>
+<input id="paid" type="number" min="0" value="0"
+oninput="calculate()">
+</div>
+
+<div>
+<label>Pending (₹)</label>
+<input id="pending" readonly>
+</div>
+
+<div>
+<label>Status</label>
+<input id="status" readonly>
+</div>
+
+</div>
+
+<div class="footer">
+<p>सेकंड हैंड मोबाइल की कोई गारंटी नहीं।</p>
+<p>मोबाइल की कोई भी खराबी होने पर बिल साथ में लेकर आना है।</p>
+</div>
+
+<div class="signature">
+For GANESH OLD MOBILE
+</div>
+
+</div>
+
+<div class="actions no-print">
+<button class="save" onclick="saveBill()">Save Bill</button>
+<button class="print" onclick="printBill()">Print Bill</button>
+<button class="reset" onclick="resetBill()">New Bill</button>
+<div id="saveMessage"></div>
+</div>
+
+<div class="saved-area no-print">
+
+<h3>📁 Saved Bills</h3>
+
+<label>Select Saved Bill</label>
+
+<select id="savedList">
+<option value="">No saved bills</option>
+</select>
+
+<div>
+<button class="load" onclick="loadBill()">Open Bill</button>
+<button class="delete" onclick="deleteBill()">Delete Bill</button>
+</div>
+
+<p style="font-size:11px;color:#666;margin-top:8px">
+Bills are stored in this phone's browser.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const items=document.getElementById("items");
+const STORAGE_KEY="ganesh_old_mobile_bills";
+
+function money(n){
+ return "₹"+n.toFixed(2);
+}
+
+function generateBillNo(){
+ return "GOM-"+Date.now().toString().slice(-8);
+}
+
+function getBills(){
+ try{
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ }catch(e){
+  return [];
+ }
+}
+
+function addItem(data={}){
+
+ const tr=document.createElement("tr");
+
+ tr.innerHTML=`
+ <td><input class="barcode" placeholder="Barcode No."></td>
+ <td><input class="model" placeholder="Model"></td>
+ <td><input class="imei" placeholder="IMEI"></td>
+ <td><input class="amount" type="number" min="0" value="0"></td>
+ `;
+
+ tr.querySelector(".barcode").value=data.barcode||"";
+ tr.querySelector(".model").value=data.model||"";
+ tr.querySelector(".imei").value=data.imei||"";
+ tr.querySelector(".amount").value=data.amount??0;
+
+ tr.querySelectorAll("input").forEach(input=>{
+  input.addEventListener("input",calculate);
+ });
+
+ items.appendChild(tr);
+ calculate();
+}
+
+function calculate(){
+
+ let subtotal=0;
+
+ document.querySelectorAll(".amount").forEach(input=>{
+  subtotal+=Math.max(0,Number(input.value)||0);
+ });
+
+ const paid=Math.max(
+  0,Number(document.getElementById("paid").value)||0
+ );
+
+ const pending=Math.max(0,subtotal-paid);
+
+ document.getElementById("subtotal").textContent=money(subtotal);
+ document.getElementById("grand").textContent=money(subtotal);
+ document.getElementById("pending").value=money(pending);
+
+ document.getElementById("status").value=
+  pending===0?"Paid":
+  paid>0?"Partially Paid":"Pending";
+}
+
+function getCurrentBill(){
+
+ return {
+  billNo:document.getElementById("billNo").value,
+  date:document.getElementById("date").value,
+  customer:document.getElementById("customer").value,
+  paid:document.getElementById("paid").value,
+  method:document.getElementById("method").value,
+
+  items:Array.from(items.querySelectorAll("tr")).map(tr=>({
+   barcode:tr.querySelector(".barcode").value,
+   model:tr.querySelector(".model").value,
+   imei:tr.querySelector(".imei").value,
+   amount:tr.querySelector(".amount").value
+  }))
+ };
+}
+
+function saveBill(){
+
+ const bill=getCurrentBill();
+
+ if(!bill.billNo.trim()){
+  alert("Bill Number is missing.");
+  return;
+ }
+
+ let bills=getBills();
+
+ const existing=bills.findIndex(b=>b.billNo===bill.billNo);
+
+ if(existing>=0){
+  if(!confirm("Bill already exists. Update it?"))return;
+  bill.id=bills[existing].id;
+  bills[existing]=bill;
+ }else{
+  bill.id=String(Date.now());
+  bills.push(bill);
+ }
+
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(bills));
+  document.getElementById("saveMessage").textContent=
+   "✓ Bill saved successfully!";
+  refreshSavedList(bill.id);
+ }catch(e){
+  alert("Unable to save. Browser storage may be unavailable.");
+ }
+}
+
+function refreshSavedList(selected=""){
+
+ const bills=getBills();
+ const list=document.getElementById("savedList");
+
+ list.innerHTML="";
+
+ if(!bills.length){
+  list.innerHTML='<option value="">No saved bills</option>';
+  return;
+ }
+
+ bills.slice().reverse().forEach(b=>{
+  const option=document.createElement("option");
+  option.value=b.id;
+  option.textContent="Bill No: "+b.billNo+" | "+(b.customer||"Customer");
+  if(b.id===selected)option.selected=true;
+  list.appendChild(option);
+ });
+}
+
+function loadBill(){
+
+ const id=document.getElementById("savedList").value;
+ const bill=getBills().find(b=>b.id===id);
+
+ if(!bill){
+  alert("Please select a saved bill.");
+  return;
+ }
+
+ document.getElementById("billNo").value=bill.billNo||"";
+ document.getElementById("date").value=bill.date||"";
+ document.getElementById("customer").value=bill.customer||"";
+ document.getElementById("paid").value=bill.paid||0;
+ document.getElementById("method").value=bill.method||"Cash";
+
+ items.innerHTML="";
+
+ (bill.items||[]).forEach(item=>addItem(item));
+
+ if(!bill.items||!bill.items.length)addItem();
+
+ calculate();
+
+ document.getElementById("saveMessage").textContent=
+  "✓ Saved bill opened.";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteBill(){
+
+ const id=document.getElementById("savedList").value;
+
+ if(!id){
+  alert("Select a bill first.");
+  return;
+ }
+
+ if(!confirm("Delete this saved bill permanently?"))return;
+
+ const bills=getBills().filter(b=>b.id!==id);
+
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(bills));
+
+ refreshSavedList();
+
+ document.getElementById("saveMessage").textContent="Bill deleted.";
+}
+
+function printBill(){
+
+ if(!items.children.length){
+  alert("Add mobile details first.");
+  return;
+ }
+
+ window.print();
+}
+
+function resetBill(){
+
+ if(!confirm("Create a new bill?"))return;
+
+ document.getElementById("billNo").value=generateBillNo();
+ document.getElementById("customer").value="";
+ document.getElementById("paid").value=0;
+ document.getElementById("method").selectedIndex=0;
+
+ document.getElementById("date").value=
+ new Date().toISOString().slice(0,10);
+
+ items.innerHTML="";
+ addItem();
+
+ calculate();
+
+ document.getElementById("saveMessage").textContent="";
+ document.getElementById("savedList").value="";
+}
+
+document.getElementById("billNo").value=generateBillNo();
+
+document.getElementById("date").value=
+new Date().toISOString().slice(0,10);
+
+addItem();
+refreshSavedList();
+calculate();
+
+</script>
+</body>
+</html>
